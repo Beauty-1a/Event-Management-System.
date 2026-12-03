@@ -1,12 +1,9 @@
-    name: CI
-
+   name: CI
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   backend-check:
@@ -49,4 +46,4 @@ jobs:
 
       - name: Build frontend
         working-directory: ./frontend
-        run: npm run build
+        run: node ./node_modules/vite/bin/vite.js build
