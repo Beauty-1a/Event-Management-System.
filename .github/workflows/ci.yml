@@ -24,7 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install frontend dependencies
-        run: cd frontend && npm install
+      -       - name: Install frontend dependencies
+        run: cd frontend && npm ci
+      - name: Fix Vite permissions
+        run: chmod +x frontend/node_modules/vite/bin/vite.js
       - name: Build frontend
         run: cd frontend && npm run build
